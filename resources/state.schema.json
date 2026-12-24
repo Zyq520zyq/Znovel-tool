@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Novel Project State",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "outline",
+    "current_chapter",
+    "chapters",
+    "summaries",
+    "characters",
+    "timeline",
+    "facts",
+    "open_threads",
+    "foreshadowing"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer"},
+    "project": {"type": "object"},
+    "outline": {
+      "type": "object",
+      "required": ["path", "version", "sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "version": {"type": "integer"},
+        "sha256": {"type": "string"}
+      }
+    },
+    "current_chapter": {"type": "integer", "minimum": 1},
+    "chapters": {"type": "object"},
+    "summaries": {"type": "object"},
+    "arc_summary": {"type": "string"},
+    "characters": {"type": "object"},
+    "timeline": {"type": "array"},
+    "facts": {"type": "array"},
+    "open_threads": {"type": "array", "items": {"type": "string"}},
+    "foreshadowing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "setup", "plant_chapter", "due_chapter", "status"],
+        "properties": {
+          "id": {"type": "string"},
+          "setup": {"type": "string"},
+          "payoff": {"type": "string"},
+          "plant_chapter": {"type": "integer"},
+          "due_chapter": {"type": "integer"},
+          "importance": {"type": "string"},
+          "related_characters": {"type": "array", "items": {"type": "string"}},
+          "status": {"enum": ["planned", "planted", "hinted", "resolved", "dropped"]},
+          "evidence": {"type": "string"},
+          "updated_chapter": {"type": ["integer", "null"]},
+          "resolved_chapter": {"type": ["integer", "null"]}
+        }
+      }
+    }
+  }
+}

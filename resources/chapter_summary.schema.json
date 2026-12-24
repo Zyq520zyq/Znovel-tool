@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chapter Summary",
+  "type": "object",
+  "required": ["chapter", "summary", "events", "foreshadowing_updates"],
+  "properties": {
+    "chapter": {"type": "integer", "minimum": 1},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "events": {"type": "array", "items": {"type": "string"}},
+    "character_updates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {"type": "string"},
+          "state": {"type": "string"},
+          "knows_add": {"type": "array", "items": {"type": "string"}},
+          "knows_remove": {"type": "array", "items": {"type": "string"}},
+          "does_not_know_add": {"type": "array", "items": {"type": "string"}},
+          "does_not_know_remove": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "new_characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {"type": "string"},
+          "role": {"type": "string"},
+          "description": {"type": "string"},
+          "state": {"type": "string"},
+          "knows": {"type": "array", "items": {"type": "string"}},
+          "does_not_know": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "new_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fact", "evidence"],
+        "properties": {
+          "fact": {"type": "string"},
+          "evidence": {"type": "string"}
+        }
+      }
+    },
+    "timeline_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["event"],
+        "properties": {
+          "time": {"type": "string"},
+          "event": {"type": "string"},
+          "evidence": {"type": "string"}
+        }
+      }
+    },
+    "foreshadowing_updates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "properties": {
+          "id": {"type": "string"},
+          "status": {"enum": ["planted", "hinted", "resolved", "dropped"]},
+          "evidence": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "threads_add": {"type": "array", "items": {"type": "string"}},
+    "threads_resolve": {"type": "array", "items": {"type": "string"}},
+    "arc_summary": {"type": "string"}
+  }
+}

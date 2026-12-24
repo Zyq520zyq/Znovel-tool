@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+my_novel/
+.test-tmp/
+*.bak
+.DS_Store

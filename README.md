@@ -122,68 +122,13 @@ planned -> planted -> hinted -> resolved
 
 章节摘要在保存时更新这些字段。
 
-## 在 MS-Agent / Agent Playground 中使用
-
-### 发布到 ModelScope 后（推荐）
-
-1. 按 [PUBLISH.md](PUBLISH.md) 把 Skill 上传到 ModelScope Skills 中心。
-2. 打开 Agent Playground，在 Agent 配置里点 **添加 Skills** → **从Skills中心添加**，选择 `novel-continuation`。
-3. 在对话里发：“请使用 novel-continuation 技能，先读 resources/outline.example.yaml 的格式，然后帮我续写下一章。”
-
-### 本地 MS-Agent（Python SDK）
-
-把本目录加入 agent 配置的 `skills.sources`：
-
-```python
-import asyncio
-
-from omegaconf import OmegaConf
-from ms_agent import LLMAgent
-
-async def main():
-    config = OmegaConf.create({
-        "skills": {
-            "sources": [
-                {"type": "local", "path": "./novel-continuation"},
-            ],
-        },
-    })
-    agent = LLMAgent(config=config)
-    await agent.run(
-        "请使用 novel-continuation 技能，读取 ./my_novel/outline.yaml 和现有状态，续写下一章。"
-    )
-
-asyncio.run(main())
-```
-
-当前 MS-Agent 源码用 `skills.sources` 配置本地来源，`path` 指向 Skill 根目录；目录名就是 `skill_id`。安装：`python -m pip install -U ms-agent`，并先设置 `MODELSCOPE_API_KEY`。具体参数以你安装的 MS-Agent 版本为准。也可以把本 Skill 发布到 ModelScope Skills 中心后再通过 `modelscope skills add` 安装。
-
-发布步骤、页面按钮和常见报错见 [PUBLISH.md](PUBLISH.md)。
-
-## 测试
-
-```powershell
-python -m unittest discover -s tests -v
-```
-
-测试会完整走一遍：初始化示例项目 -> 取上下文 -> 保存第 1 章（先 dry-run）-> 保存第 2 章 -> 拒绝缺少回收第 3 章伏笔的摘要 -> 第 3 章完成 -> 状态显示完成。测试还会确认大纲文件未被修改，并校验 `SKILL.md` frontmatter、目录名与 `name` 对齐、唯一 `SKILL.md`、资源解析，以及 MS-Agent 名称/描述长度限制。
-
 ## 已验证
 
 - `python -m unittest discover -s tests -v`：8 个测试通过。
 - 用 MS-Agent 当前源码的 `SkillSchemaParser` 解析本目录：`skill_id` 和 `name` 均为 `novel-continuation`，`validation_errors=[]`。
 - 按 [PUBLISH.md](PUBLISH.md) 的流程用示例大纲跑通第 1 章：dry-run 无警告，正式保存后 `current_chapter=2`，`F001` 为 `planted`。
 
-## 发布到 ModelScope
 
-Skill 根目录必须包含 `SKILL.md`。推荐流程：
-
-1. 把本目录推送到 GitHub 仓库，确保 `SKILL.md` 在仓库根目录。
-2. 打开 ModelScope Skills 中心，选择“创建 Skill / 从 GitHub 导入”。
-3. 填写仓库地址、Skill 名称和简介，提交后等待平台解析 `SKILL.md`。
-4. 在 Agent Playground 中选择该 Skill 进行试用。
-
-具体上传点击步骤见项目交付说明或对话中的逐步指引。
 
 ## 已知边界
 
